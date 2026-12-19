@@ -1,0 +1,19 @@
+{
+  "severity": [
+    "Extreme",
+    "Severe"
+  ],
+  "urgency": [],
+  "certainty": [],
+  "eventType": [],
+  "state": [],
+  "activeOnly": true,
+  "status": [
+    "actual"
+  ],
+  "messageType": [
+    "alert"
+  ],
+  "maxResults": 5,
+  "includeRiskScore": true
+}

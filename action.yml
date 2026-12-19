@@ -1,0 +1,128 @@
+name: NOAA Weather Alerts Monitor
+description: Run the NOAA Weather Alerts Intelligence Apify Actor and save normalized severe weather alert rows, CSV and a plain-text digest for alerts.
+author: benthepythondev
+branding:
+  icon: cloud-lightning
+  color: orange
+inputs:
+  apify_token:
+    description: Apify API token with permission to run Actors.
+    required: true
+  severity:
+    description: Comma-separated severities to keep, one or more of Extreme, Severe, Moderate, Minor. Leave empty for all.
+    required: false
+    default: Extreme,Severe
+  urgency:
+    description: Comma-separated urgencies to keep, one or more of Immediate, Expected, Future. Leave empty for all.
+    required: false
+    default: ''
+  certainty:
+    description: Comma-separated certainties to keep, one or more of Observed, Likely, Possible, Unlikely. Leave empty for all.
+    required: false
+    default: ''
+  event_type:
+    description: Comma-separated exact NWS events such as Tornado Warning, High Wind Warning. Leave empty for all.
+    required: false
+    default: ''
+  state:
+    description: Comma-separated two-letter US state codes such as TX, OK, KS. Leave empty for all states.
+    required: false
+    default: ''
+  point:
+    description: Optional latitude,longitude point such as 39.7456,-97.0892 with decimal coordinates.
+    required: false
+    default: ''
+  zone:
+    description: Optional NOAA zone ID such as CAZ006.
+    required: false
+    default: ''
+  region:
+    description: Optional NOAA region code AL, AT, GL, GM, PA or PI.
+    required: false
+    default: ''
+  active_only:
+    description: Set true to fetch only currently active alerts.
+    required: false
+    default: 'true'
+  status:
+    description: Comma-separated CAP status values actual, exercise or test. Leave empty for all.
+    required: false
+    default: actual
+  message_type:
+    description: Comma-separated CAP message types alert, update or cancel. Leave empty for all.
+    required: false
+    default: alert
+  max_results:
+    description: Maximum alert rows the Actor returns (1 to 1000).
+    required: false
+    default: '25'
+  include_risk_score:
+    description: Set false to omit the 0 to 100 risk score from the Actor output.
+    required: false
+    default: 'true'
+  min_risk_score:
+    description: Keep only alerts at or above this 0 to 100 risk score. Set 0 to keep all scores.
+    required: false
+    default: '50'
+  only_new:
+    description: Set true to drop alert keys already recorded in state_path within dedupe_hours.
+    required: false
+    default: 'true'
+  state_path:
+    description: JSON file holding seen alert keys, timestamps and risk scores for duplicate prevention.
+    required: false
+    default: noaa-alerts-seen.json
+  dedupe_hours:
+    description: Number of hours a seen alert key stays suppressed before it may alert again (1 to 720).
+    required: false
+    default: '24'
+  output_path:
+    description: File path for the JSON array of normalized alert rows.
+    required: false
+    default: noaa-alerts.json
+  csv_path:
+    description: File path for the flat CSV of normalized alert rows.
+    required: false
+    default: noaa-alerts.csv
+outputs:
+  count:
+    description: Number of saved alert rows returned.
+    value: ${{ steps.run.outputs.count }}
+  digest:
+    description: Plain-text digest of the returned alerts, ready for Slack or email.
+    value: ${{ steps.run.outputs.digest }}
+  output_path:
+    description: Path of the written JSON file.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written CSV file.
+    value: ${{ steps.run.outputs.csv_path }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify_token }}
+        NOAA_ALERTS_SEVERITY: ${{ inputs.severity }}
+        NOAA_ALERTS_URGENCY: ${{ inputs.urgency }}
+        NOAA_ALERTS_CERTAINTY: ${{ inputs.certainty }}
+        NOAA_ALERTS_EVENT_TYPE: ${{ inputs.event_type }}
+        NOAA_ALERTS_STATE: ${{ inputs.state }}
+        NOAA_ALERTS_POINT: ${{ inputs.point }}
+        NOAA_ALERTS_ZONE: ${{ inputs.zone }}
+        NOAA_ALERTS_REGION: ${{ inputs.region }}
+        NOAA_ALERTS_ACTIVE_ONLY: ${{ inputs.active_only }}
+        NOAA_ALERTS_STATUS: ${{ inputs.status }}
+        NOAA_ALERTS_MESSAGE_TYPE: ${{ inputs.message_type }}
+        NOAA_ALERTS_MAX_RESULTS: ${{ inputs.max_results }}
+        NOAA_ALERTS_INCLUDE_RISK_SCORE: ${{ inputs.include_risk_score }}
+        NOAA_ALERTS_MIN_RISK_SCORE: ${{ inputs.min_risk_score }}
+        NOAA_ALERTS_ONLY_NEW: ${{ inputs.only_new }}
+        NOAA_ALERTS_STATE_PATH: ${{ inputs.state_path }}
+        NOAA_ALERTS_DEDUPE_HOURS: ${{ inputs.dedupe_hours }}
+      run: |
+        python3 "${{ github.action_path }}/scripts/run_noaa_alerts.py" \
+          --output "${{ inputs.output_path }}" \
+          --csv-output "${{ inputs.csv_path }}" \
+          --github-output "$GITHUB_OUTPUT"

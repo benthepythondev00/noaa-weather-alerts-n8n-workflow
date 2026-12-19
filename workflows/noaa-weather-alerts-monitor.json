@@ -1,0 +1,372 @@
+{
+  "name": "Send NOAA severe weather alerts to Slack and Sheets",
+  "nodes": [
+    {
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -380
+      ],
+      "parameters": {
+        "width": 580,
+        "height": 460,
+        "content": "## NOAA severe weather alerts for n8n\n\nRuns the [NOAA Weather Alerts Intelligence](https://apify.com/benthepythondev/noaa-weather-alerts-intelligence) Actor on a schedule, keeps unseen National Weather Service alerts, ranks them by the 0 to 100 risk score, and sends a digest to Slack plus flat Google Sheets rows.\n\n**Who it is for:** emergency management and safety teams, insurers, logistics and construction coordinators, agriculture and event operators, and analysts watching tornado, hurricane, flood, winter storm, high wind and heat alerts.\n\n**How it works:** set severity, urgency, certainty, event type, state, point, zone, region, minimum risk score and dedupe hours below, attach an Apify token, run once to confirm rows, then activate the schedule. Seen alert IDs live in n8n workflow static data for 24 hours by default, so no database is needed.\n\n**Requirements:** an Apify API token in a Header Auth credential with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`. Replace the Slack webhook and Google Sheet placeholders before activating.\n\n**Cost:** Apify pay-per-event pricing. On 19 December 2026 the Free plan charged $0.00005 per run start and $0.02 per saved alert ($20 per 1,000); the Store page listed from $16.00 per 1,000 results. Check the Actor page for current rates and keep `maxResults` small."
+      }
+    },
+    {
+      "name": "Configure your watch",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -180,
+        -320
+      ],
+      "parameters": {
+        "width": 360,
+        "height": 260,
+        "content": "### 1. Configure your watch\nEdit **Set watch settings**. Lists accept commas or new lines. `severity` accepts Extreme, Severe, Moderate and Minor. `urgency` accepts Immediate, Expected and Future. `certainty` accepts Observed, Likely, Possible and Unlikely. `eventType` accepts exact NWS events such as Tornado Warning or High Wind Warning. `state` accepts two-letter codes such as TX, OK. `point` accepts latitude,longitude such as 39.7456,-97.0892. `zone` accepts a NOAA zone such as CAZ006. `region` accepts AL, AT, GL, GM, PA or PI. `maxResults` accepts 1 to 1000. `minRiskScore` 50 keeps Moderate and stronger alerts; 0 keeps all scores."
+      }
+    },
+    {
+      "name": "Authorize Apify",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        -320
+      ],
+      "parameters": {
+        "width": 340,
+        "height": 190,
+        "content": "### 2. Authorize Apify\nCreate an **HTTP Request** credential of type **Header Auth** with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`. The full header is `Authorization: Bearer YOUR_APIFY_TOKEN`. Select it on **Run NOAA Weather Alerts Intelligence**. Never paste a token into the JSON export."
+      }
+    },
+    {
+      "name": "How dedupe works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -320
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 240,
+        "content": "### 3. Keep only new alerts and escalations\nThe Code node drops the Actor `no_results` marker, applies severity, urgency, certainty, event type and minimum risk score filters, drops alert IDs seen in the last 24 hours, sorts by risk score, and builds the digest. An alert ID seen before alerts again only when its risk score rises by at least 5 points, so a routine NWS text update does not page anyone twice. Missing alert IDs fall back to `event:area:effective:expires`. If nothing is new it returns no items, so Slack and Sheets are skipped."
+      }
+    },
+    {
+      "name": "Every 30 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Set watch settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -200,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "no1a2b3c4d01",
+              "name": "severity",
+              "value": "Extreme,Severe",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d02",
+              "name": "urgency",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d03",
+              "name": "certainty",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d04",
+              "name": "eventType",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d05",
+              "name": "state",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d06",
+              "name": "point",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d07",
+              "name": "zone",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d08",
+              "name": "region",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d09",
+              "name": "activeOnly",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "no1a2b3c4d10",
+              "name": "status",
+              "value": "actual",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d11",
+              "name": "messageType",
+              "value": "alert",
+              "type": "string"
+            },
+            {
+              "id": "no1a2b3c4d12",
+              "name": "maxResults",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "no1a2b3c4d13",
+              "name": "includeRiskScore",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "no1a2b3c4d14",
+              "name": "minRiskScore",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "no1a2b3c4d15",
+              "name": "dedupeHours",
+              "value": 24,
+              "type": "number"
+            },
+            {
+              "id": "no1a2b3c4d16",
+              "name": "slackWebhookUrl",
+              "value": "https://hooks.slack.com/services/REPLACE/WITH/YOUR/WEBHOOK",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Run NOAA Weather Alerts Intelligence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/benthepythondev~noaa-weather-alerts-intelligence/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({ severity: String($json.severity || '').split(/[\\r\\n,]+/).map((v) => v.trim()).filter(Boolean), urgency: String($json.urgency || '').split(/[\\r\\n,]+/).map((v) => v.trim()).filter(Boolean), certainty: String($json.certainty || '').split(/[\\r\\n,]+/).map((v) => v.trim()).filter(Boolean), eventType: String($json.eventType || '').split(/[\\r\\n,]+/).map((v) => v.trim()).filter(Boolean), state: String($json.state || '').split(/[\\r\\n,]+/).map((v) => v.trim().toUpperCase()).filter(Boolean), activeOnly: $json.activeOnly !== false, status: String($json.status || '').split(/[\\r\\n,]+/).map((v) => v.trim().toLowerCase()).filter(Boolean), messageType: String($json.messageType || '').split(/[\\r\\n,]+/).map((v) => v.trim().toLowerCase()).filter(Boolean), maxResults: Math.max(1, Math.min(1000, Math.round(Number($json.maxResults) || 25))), includeRiskScore: $json.includeRiskScore !== false, ...(String($json.point || '').trim() ? { point: String($json.point).trim() } : {}), ...(String($json.zone || '').trim() ? { zone: String($json.zone).trim().toUpperCase() } : {}), ...(String($json.region || '').trim() ? { region: String($json.region).trim().toUpperCase() } : {}) }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "name": "Filter new alerts and build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const settings = $('Set watch settings').first().json;\nconst input = $input.all().map((item) => item.json);\nconst rows = input.length === 1 && Array.isArray(input[0]) ? input[0] : input;\nconst clean = (value) => value === null || value === undefined ? '' : String(value).replace(/\\s+/g, ' ').trim();\nconst text = (value) => value === null || value === undefined ? '' : String(value).trim();\nconst numberOrNull = (value) => {\n  if (value === null || value === undefined || value === '') return null;\n  const number = Number(value);\n  return Number.isFinite(number) ? number : null;\n};\nconst splitList = (value) => String(value || '').split(/[\\r\\n,]+/).map((word) => clean(word)).filter(Boolean);\nconst joinList = (value) => Array.isArray(value) ? value.map((part) => clean(part)).filter(Boolean).join('; ') : clean(value);\nconst severityList = splitList(settings.severity);\nconst urgencyList = splitList(settings.urgency);\nconst certaintyList = splitList(settings.certainty);\nconst eventList = splitList(settings.eventType);\nconst minRiskScore = Math.max(0, Math.min(100, Math.round(Number(settings.minRiskScore) || 0)));\nconst scoreFilterActive = minRiskScore > 0 && settings.includeRiskScore !== false;\nconst dedupeHours = Math.max(1, Math.min(720, Math.round(Number(settings.dedupeHours) || 24)));\nconst ESCALATION_DELTA = 5;\nconst riskLevel = (score) => score === null ? 'Unknown' : score >= 85 ? 'Critical' : score >= 70 ? 'High' : score >= 50 ? 'Elevated' : 'Low';\nconst normalize = (row) => {\n  const alertId = clean(row.alert_id);\n  const event = clean(row.event);\n  const area = clean(row.area_description);\n  const fallback = [event, area, clean(row.effective), clean(row.expires)].filter(Boolean).join(':');\n  const score = numberOrNull(row.risk_score);\n  return {\n    alert_key: alertId || fallback,\n    alert_id: alertId,\n    event,\n    headline: text(row.headline),\n    description: text(row.description),\n    instruction: text(row.instruction),\n    response: clean(row.response),\n    severity: clean(row.severity),\n    urgency: clean(row.urgency),\n    certainty: clean(row.certainty),\n    risk_score: score,\n    risk_level: riskLevel(score),\n    status: clean(row.status),\n    message_type: clean(row.message_type),\n    category: clean(row.category),\n    area_description: area,\n    affected_zones: joinList(row.affected_zones),\n    same_codes: joinList(row.same_codes),\n    ugc_codes: joinList(row.ugc_codes),\n    sender: clean(row.sender),\n    web: clean(row.web),\n    sent: clean(row.sent),\n    effective: clean(row.effective),\n    onset: clean(row.onset),\n    expires: clean(row.expires),\n    ends: clean(row.ends),\n    geometry_type: clean(row.geometry_type),\n    coordinates: row.coordinates === null || row.coordinates === undefined ? '' : (typeof row.coordinates === 'string' ? row.coordinates : JSON.stringify(row.coordinates)),\n    source: 'noaa-weather-alerts-intelligence',\n  };\n};\nconst matches = (item) => {\n  if (severityList.length && !severityList.some((value) => value.toLowerCase() === item.severity.toLowerCase())) return false;\n  if (urgencyList.length && !urgencyList.some((value) => value.toLowerCase() === item.urgency.toLowerCase())) return false;\n  if (certaintyList.length && !certaintyList.some((value) => value.toLowerCase() === item.certainty.toLowerCase())) return false;\n  if (eventList.length && !eventList.some((value) => value.toLowerCase() === item.event.toLowerCase())) return false;\n  if (scoreFilterActive && (item.risk_score === null || item.risk_score < minRiskScore)) return false;\n  return true;\n};\nconst staticData = $getWorkflowStaticData('global');\nconst seen = staticData.noaaAlertsSeen && typeof staticData.noaaAlertsSeen === 'object' ? staticData.noaaAlertsSeen : {};\nconst now = Date.now();\nconst cutoff = now - dedupeHours * 60 * 60 * 1000;\nconst prunedSeen = {};\nfor (const [key, entry] of Object.entries(seen)) {\n  if (entry && typeof entry === 'object' && typeof entry.seenAt === 'number' && entry.seenAt >= cutoff) {\n    prunedSeen[key] = { seenAt: entry.seenAt, riskScore: typeof entry.riskScore === 'number' ? entry.riskScore : null };\n  }\n}\nconst candidates = rows.filter((row) => row && typeof row === 'object' && row.status !== 'no_results' && (row.alert_id || (row.event && row.area_description)));\nconst fresh = [];\nconst batchKeys = new Set();\nfor (const row of candidates) {\n  const item = normalize(row);\n  if (!item.alert_key || !matches(item)) continue;\n  if (batchKeys.has(item.alert_key)) continue;\n  const existing = prunedSeen[item.alert_key];\n  if (existing) {\n    const escalated = typeof existing.riskScore === 'number' && typeof item.risk_score === 'number' && item.risk_score >= existing.riskScore + ESCALATION_DELTA;\n    if (!escalated) continue;\n  }\n  batchKeys.add(item.alert_key);\n  prunedSeen[item.alert_key] = { seenAt: now, riskScore: item.risk_score };\n  fresh.push(item);\n}\nstaticData.noaaAlertsSeen = prunedSeen;\nif (!fresh.length) return [];\nfresh.sort((a, b) => {\n  const as = typeof a.risk_score === 'number' ? a.risk_score : -1;\n  const bs = typeof b.risk_score === 'number' ? b.risk_score : -1;\n  if (as !== bs) return bs - as;\n  const ad = String(a.expires || '9999');\n  const bd = String(b.expires || '9999');\n  if (ad !== bd) return ad.localeCompare(bd);\n  return String(a.alert_key || '').localeCompare(String(b.alert_key || ''));\n});\nconst blocks = fresh.map((item, index) => {\n  const scoreLabel = typeof item.risk_score === 'number' ? `risk ${item.risk_score}` : '';\n  const head = [item.risk_level !== 'Unknown' ? item.risk_level : (item.severity || 'Unranked'), scoreLabel].filter(Boolean).join(' | ');\n  let block = `${index + 1}. [${head}] ${item.event || 'Weather alert'} | ${item.area_description || 'Unknown area'}`;\n  if (item.headline) block += `\\nHeadline: ${item.headline}`;\n  const meta = [item.severity ? `Severity: ${item.severity}` : '', item.urgency ? `Urgency: ${item.urgency}` : '', item.certainty ? `Certainty: ${item.certainty}` : ''].filter(Boolean).join(' | ');\n  if (meta) block += `\\n${meta}`;\n  if (item.expires) block += `\\nExpires: ${item.expires}`;\n  if (item.sender) block += `\\nSender: ${item.sender}`;\n  if (item.instruction) block += `\\nAction: ${item.instruction}`;\n  if (item.web) block += `\\nOfficial: ${item.web}`;\n  return block;\n});\nconst count = fresh.length;\nconst plural = count === 1 ? 'alert' : 'alerts';\nconst digest = `NOAA weather alerts: ${count} new ${plural}\\n\\n${blocks.join('\\n\\n')}\\n\\nPowered by https://apify.com/benthepythondev/noaa-weather-alerts-intelligence`;\nreturn [{\n  json: {\n    count,\n    subject: `NOAA weather alert: ${count} new ${plural}`,\n    digest,\n    slackWebhookUrl: settings.slackWebhookUrl,\n    severity: settings.severity || '',\n    urgency: settings.urgency || '',\n    certainty: settings.certainty || '',\n    eventType: settings.eventType || '',\n    state: settings.state || '',\n    point: settings.point || '',\n    zone: settings.zone || '',\n    region: settings.region || '',\n    minRiskScore,\n    dedupeHours,\n    alerts: fresh,\n  },\n}];"
+      }
+    },
+    {
+      "name": "Send Slack digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        -120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.slackWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.subject + '\\n\\n' + $json.digest) }}\n}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "name": "Split alert rows",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        780,
+        120
+      ],
+      "parameters": {
+        "fieldToSplitOut": "alerts",
+        "options": {}
+      }
+    },
+    {
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1060,
+        120
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "NOAA Weather Alerts"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Deliver the digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        740,
+        250
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 160,
+        "content": "### 4. Deliver the digest\nReplace the Slack webhook URL in **Set watch settings** and the Google Sheet ID on **Append to Google Sheets**. Both destinations receive the same new alerts; disable either node if you only need one. Treat alerts as a supplement to official emergency guidance from the National Weather Service."
+      }
+    }
+  ],
+  "connections": {
+    "Every 30 minutes": {
+      "main": [
+        [
+          {
+            "node": "Set watch settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set watch settings": {
+      "main": [
+        [
+          {
+            "node": "Run NOAA Weather Alerts Intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run NOAA Weather Alerts Intelligence": {
+      "main": [
+        [
+          {
+            "node": "Filter new alerts and build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter new alerts and build digest": {
+      "main": [
+        [
+          {
+            "node": "Send Slack digest",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split alert rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split alert rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "noaa-weather-alerts-monitor-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

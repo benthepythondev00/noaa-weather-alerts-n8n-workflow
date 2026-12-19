@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+noaa-alerts.json
+noaa-alerts.csv
+noaa-alerts-seen.json
+node_modules/

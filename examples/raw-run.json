@@ -1,0 +1,203 @@
+[
+  {
+    "alert_id": "urn:oid:2.49.0.1.840.0.9705737b8ef5763670ee7cc863b1da3823f2ba38.004.1",
+    "event": "Winter Storm Watch",
+    "headline": "Winter Storm Watch issued December 18 at 11:53PM PST until December 21 at 4:00AM PST by NWS Spokane WA",
+    "description": "* WHAT...Heavy snow possible. Total snow accumulations between 4 and\n10 inches possible.\n\n* WHERE...Hayden, Post Falls, Potlatch, Genesee, Moscow, Plummer,\nCoeur d'Alene, and Worley.\n\n* WHEN...From late Saturday night through late Sunday night.\n\n* IMPACTS...Plan on winter driving conditions.",
+    "instruction": "Monitor the latest forecasts for updates on this situation.",
+    "response": "Prepare",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "status": "Actual",
+    "message_type": "Alert",
+    "category": "Met",
+    "area_description": "Coeur d'Alene Area; Idaho Palouse",
+    "affected_zones": [
+      "https://api.weather.gov/zones/forecast/IDZ002",
+      "https://api.weather.gov/zones/forecast/IDZ003"
+    ],
+    "sent": "2026-12-18T23:53:00-08:00",
+    "effective": "2026-12-18T23:53:00-08:00",
+    "onset": "2026-12-20T01:00:00-08:00",
+    "expires": "2026-12-19T13:00:00-08:00",
+    "ends": "2026-12-21T04:00:00-08:00",
+    "sender": "NWS Spokane WA",
+    "web": "http://www.weather.gov",
+    "same_codes": [
+      "016055",
+      "016009",
+      "016057"
+    ],
+    "ugc_codes": [
+      "IDZ002",
+      "IDZ003"
+    ],
+    "geometry_type": null,
+    "coordinates": null,
+    "risk_score": 66
+  },
+  {
+    "alert_id": "urn:oid:2.49.0.1.840.0.c8836fbeb943832bb424cdd4c2736c8b8079730a.001.1",
+    "event": "High Wind Warning",
+    "headline": "High Wind Warning issued December 19 at 12:47AM MST until December 21 at 11:00AM MST by NWS Great Falls MT",
+    "description": "* WHAT...Periods of strong south winds at 35 to 45 mph, with gusts\naround 65 mph expected.\n\n* WHERE...Madison River Valley.\n\n* WHEN...From 11 AM this morning to 11 AM MST Monday.\n\n* IMPACTS...Travel could be difficult, especially for high profile\nvehicles.",
+    "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind.",
+    "response": "Prepare",
+    "severity": "Severe",
+    "urgency": "Expected",
+    "certainty": "Likely",
+    "status": "Actual",
+    "message_type": "Alert",
+    "category": "Met",
+    "area_description": "Madison River Valley",
+    "affected_zones": [
+      "https://api.weather.gov/zones/forecast/MTZ325"
+    ],
+    "sent": "2026-12-19T00:47:00-07:00",
+    "effective": "2026-12-19T00:47:00-07:00",
+    "onset": "2026-12-19T11:00:00-07:00",
+    "expires": "2026-12-19T16:15:00-07:00",
+    "ends": "2026-12-21T11:00:00-07:00",
+    "sender": "NWS Great Falls MT",
+    "web": "http://www.weather.gov",
+    "same_codes": [
+      "030057"
+    ],
+    "ugc_codes": [
+      "MTZ325"
+    ],
+    "geometry_type": null,
+    "coordinates": null,
+    "risk_score": 84
+  },
+  {
+    "alert_id": "urn:oid:2.49.0.1.840.0.13fa56da06f4448025c042d6f692f251bab1b074.001.3",
+    "event": "Storm Watch",
+    "headline": "Storm Watch issued December 18 at 11:04PM PST until December 20 at 10:00PM PST by NWS Portland OR",
+    "description": "* WHAT...For the Hazardous Seas Warning, very steep and\nhazardous seas 14 to 17 ft at 19 seconds and north winds 10 to\n20 kt with gusts up to 25 kt. For the Storm Watch, seas 13 to\n18 ft at 15 seconds and north winds 30 to 40 kt with gusts up\nto 50 kt possible.\n\n* WHERE...Coastal waters from Cape Foulweather to Florence OR\nout 10 NM and Waters from Cape Foulweather to Florence OR from\n10 to 60 NM.\n\n* WHEN...Hazardous Seas Warning, until 1 AM PST Sunday. Storm\nWatch, from late Saturday night through Sunday evening.\n\n* IMPACTS...Very strong winds will cause hazardous seas which\ncould capsize or damage vessels and reduce visibility.\n\n* ADDITIONAL DETAILS...Gale conditions are expected with a 40-60%\nchance for Storm conditions.",
+    "instruction": "A Storm Watch is issued when the risk of storm force winds of\n48 to 63 knots has significantly increased, but the specific\ntiming and/or location is still uncertain.  It is intended to\nprovide additional lead time for mariners who may wish to\nconsider altering their plans.",
+    "response": "Prepare",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "status": "Actual",
+    "message_type": "Alert",
+    "category": "Met",
+    "area_description": "Coastal waters from Cape Foulweather to Florence OR out 10 nm; Waters from Cape Foulweather to Florence OR from 10 to 60 nm",
+    "affected_zones": [
+      "https://api.weather.gov/zones/forecast/PZZ253",
+      "https://api.weather.gov/zones/forecast/PZZ273"
+    ],
+    "sent": "2026-12-18T23:04:00-08:00",
+    "effective": "2026-12-18T23:04:00-08:00",
+    "onset": "2026-12-20T01:00:00-08:00",
+    "expires": "2026-12-19T16:00:00-08:00",
+    "ends": "2026-12-20T22:00:00-08:00",
+    "sender": "NWS Portland OR",
+    "web": "http://www.weather.gov",
+    "same_codes": [
+      "057253",
+      "057273"
+    ],
+    "ugc_codes": [
+      "PZZ253",
+      "PZZ273"
+    ],
+    "geometry_type": null,
+    "coordinates": null,
+    "risk_score": 66
+  },
+  {
+    "alert_id": "urn:oid:2.49.0.1.840.0.fb3f13ed51eb3e40f794594e5a6d13a0a04fa676.001.1",
+    "event": "Fire Weather Watch",
+    "headline": "Fire Weather Watch issued December 18 at 11:40PM MST until December 21 at 5:00PM MST by NWS Pueblo CO",
+    "description": "The National Weather Service in Pueblo has issued a Fire Weather\nWatch for gusty winds and low relative humidity, which is in\neffect from Monday morning through Monday afternoon.\n\n* AFFECTED AREA...Fire Weather Zone 227.\n\n* WINDS...Southwest 25 to 35 mph with gusts up to 60 mph.\n\n* RELATIVE HUMIDITY...As low as 16 percent.\n\n* IMPACTS...Any fire that develops will catch and spread\nquickly. Outdoor burning is not recommended.",
+    "instruction": "A Fire Weather Watch means that critical fire weather conditions\nare forecast to occur. Listen for later forecasts and possible\nRed Flag Warnings.",
+    "response": "Prepare",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "status": "Actual",
+    "message_type": "Alert",
+    "category": "Met",
+    "area_description": "Southern El Paso County Including Fort Carson and Colorado Springs",
+    "affected_zones": [
+      "https://api.weather.gov/zones/fire/COZ227"
+    ],
+    "sent": "2026-12-18T23:40:00-07:00",
+    "effective": "2026-12-18T23:40:00-07:00",
+    "onset": "2026-12-21T09:00:00-07:00",
+    "expires": "2026-12-19T15:45:00-07:00",
+    "ends": "2026-12-21T17:00:00-07:00",
+    "sender": "NWS Pueblo CO",
+    "web": "http://www.weather.gov",
+    "same_codes": [
+      "008041"
+    ],
+    "ugc_codes": [
+      "COZ227"
+    ],
+    "geometry_type": null,
+    "coordinates": null,
+    "risk_score": 66
+  },
+  {
+    "alert_id": "urn:oid:2.49.0.1.840.0.c0aa043af6cbf1334cdb3363d237610266aaf256.001.1",
+    "event": "High Wind Watch",
+    "headline": "High Wind Watch issued December 18 at 11:36PM MST until December 21 at 11:00PM MST by NWS Pueblo CO",
+    "description": "* WHAT...Southwest winds 35 to 45 mph with gusts up to 80 mph\npossible.\n\n* WHERE...Higher elevations of the Pikes Peak region, the Wet\nMountains and the Sangre De Cristo mountains.\n\n* WHEN...From late Sunday night through Monday evening.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nWidespread power outages are possible. Travel could be difficult,\nespecially for high profile vehicles.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.",
+    "response": "Prepare",
+    "severity": "Severe",
+    "urgency": "Future",
+    "certainty": "Possible",
+    "status": "Actual",
+    "message_type": "Alert",
+    "category": "Met",
+    "area_description": "Northern Sangre de Cristo Mountains Between 8500 And 11000 Ft; Northern Sangre de Cristo Mountains above 11000 Ft; Southern Sangre De Cristo Mountains Between 7500 and 11000 Ft; Southern Sangre De Cristo Mountains Above 11000 Ft; Wet Mountains between 6300 and 10000Ft; Wet Mountains above 10000 Ft; Teller County/Rampart Range above 7500fT/Pike's Peak Between 7500 And 11000 Ft; Pikes Peak above 11000 Ft",
+    "affected_zones": [
+      "https://api.weather.gov/zones/forecast/COZ072",
+      "https://api.weather.gov/zones/forecast/COZ073",
+      "https://api.weather.gov/zones/forecast/COZ074",
+      "https://api.weather.gov/zones/forecast/COZ075",
+      "https://api.weather.gov/zones/forecast/COZ079",
+      "https://api.weather.gov/zones/forecast/COZ080",
+      "https://api.weather.gov/zones/forecast/COZ081",
+      "https://api.weather.gov/zones/forecast/COZ082"
+    ],
+    "sent": "2026-12-18T23:36:00-07:00",
+    "effective": "2026-12-18T23:36:00-07:00",
+    "onset": "2026-12-21T05:00:00-07:00",
+    "expires": "2026-12-19T07:45:00-07:00",
+    "ends": "2026-12-21T23:00:00-07:00",
+    "sender": "NWS Pueblo CO",
+    "web": "http://www.weather.gov",
+    "same_codes": [
+      "008003",
+      "008015",
+      "008023",
+      "008027",
+      "008043",
+      "008055",
+      "008109",
+      "008071",
+      "008101",
+      "008041",
+      "008119"
+    ],
+    "ugc_codes": [
+      "COZ072",
+      "COZ073",
+      "COZ074",
+      "COZ075",
+      "COZ079",
+      "COZ080",
+      "COZ081",
+      "COZ082"
+    ],
+    "geometry_type": null,
+    "coordinates": null,
+    "risk_score": 66
+  }
+]

@@ -1,0 +1,34 @@
+# NOAA Weather Alerts Monitor with n8n and GitHub Actions
+
+> Importable n8n workflow and GitHub Action that run the NOAA Weather Alerts Intelligence Apify Actor, keep unseen National Weather Service alerts for 24 hours, filter by severity, urgency, certainty, event type, state, point, zone, region and minimum risk score, re-alert when a risk score rises by 5 points, and send a digest to Slack with flat Google Sheets rows.
+
+## Key facts
+
+- Workflow file: `workflows/noaa-weather-alerts-monitor.json`
+- Actor: https://apify.com/benthepythondev/noaa-weather-alerts-intelligence
+- Business: apify, publisher benthepythondev
+- Purpose: monitor active and newly issued NOAA National Weather Service alerts by severity, urgency, certainty, event type, state, point, zone, region, minimum risk score and dedupe window
+- Outputs: alert_key, alert_id, event, headline, description, instruction, response, severity, urgency, certainty, risk_score, risk_level, status, message_type, category, area_description, affected_zones, same_codes, ugc_codes, sender, web, sent, effective, onset, expires, ends, geometry_type, coordinates, source
+- Deduplication: alert keys kept in n8n workflow static data for 24 hours by default, or a JSON state file with the GitHub Action; a seen alert re-alerts only when its risk score rises by at least 5 points
+- Deliveries: Slack incoming webhook, Google Sheets append, or JSON and CSV files from the GitHub Action
+- Credentials: one Apify API token in a Header Auth credential. No NOAA API key, proxy, database or LLM key.
+- Price: Apify pay-per-event billing on the Actor page. On 19 December 2026 the Free plan charged $0.00005 per run start and $0.02 per saved alert; the Store page listed from $16.00 per 1,000 results.
+- Data source: public National Weather Service API (`api.weather.gov`). The NWS API documentation says the data is intended to be open data, free to use for any purpose, with no fees and reasonable rate limits, and asks clients to send a User-Agent with contact information. The Actor sends its own User-Agent.
+
+## Files
+
+- [README.md](https://github.com/benthepythondev00/noaa-weather-alerts-n8n-workflow/blob/main/README.md): setup, settings, output fields, cost and FAQ
+- [noaa-weather-alerts-monitor.json](https://github.com/benthepythondev00/noaa-weather-alerts-n8n-workflow/blob/main/workflows/noaa-weather-alerts-monitor.json): importable n8n workflow
+- [action.yml](https://github.com/benthepythondev00/noaa-weather-alerts-n8n-workflow/blob/main/action.yml): composite GitHub Action
+- [run_noaa_alerts.py](https://github.com/benthepythondev00/noaa-weather-alerts-n8n-workflow/blob/main/scripts/run_noaa_alerts.py): standard-library Python runner
+- [real-run.json](https://github.com/benthepythondev00/noaa-weather-alerts-n8n-workflow/blob/main/examples/real-run.json): five normalized Extreme and Severe alert rows from the live Actor logic on 19 December 2026
+
+## Links
+
+- NOAA Weather Alerts Intelligence Actor: https://apify.com/benthepythondev/noaa-weather-alerts-intelligence
+- Apify Actor runs API: https://docs.apify.com/api/v2/act-runs-post
+- Apify pay-per-event docs: https://docs.apify.com/platform/actors/monetize/pay-per-event
+- n8n HTTP Request node: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
+- NWS API documentation: https://www.weather.gov/documentation/services-web-api
+- NWS disclaimer: https://www.weather.gov/disclaimer
+- GitHub Action metadata syntax: https://docs.github.com/en/actions/sharing-automations/creating-actions/metadata-syntax-for-github-actions
